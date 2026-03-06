@@ -1,0 +1,27 @@
+site_name: renderables
+site_description: Composable primitives for render-loop entities
+repo_name: renderables
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.sections
+    - content.code.copy
+  palette:
+    primary: blue grey
+    accent: light blue
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Examples: examples.md
+  - API:
+      - Overview: api/index.md
+      - Reference: api/reference.md
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - toc:
+      permalink: true

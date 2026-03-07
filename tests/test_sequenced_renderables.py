@@ -68,3 +68,29 @@ def test_inject_adds_immediately() -> None:
     seq.inject(item)
 
     assert seq.renderables.renderables == [item]
+
+
+def test_append_accepts_tuple_of_sequence_items() -> None:
+    clock = FakeClock()
+    seq = SequencedRenderables(time_fn=clock)
+    created: list[str] = []
+
+    def mk_one() -> TimedRenderable:
+        created.append("one")
+        return TimedRenderable()
+
+    def mk_two() -> TimedRenderable:
+        created.append("two")
+        return TimedRenderable()
+
+    seq.append(((0.0, 0.0, mk_one), (1.0, 0.0, mk_two)))
+
+    seq.render(0.0)
+    assert created == []
+    clock.now = 0.1
+    seq.render(0.1)
+    assert created == ["one"]
+
+    clock.now = 1.1
+    seq.render(1.1)
+    assert created == ["one", "two"]

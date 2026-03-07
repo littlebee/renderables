@@ -12,13 +12,13 @@
 ## Installation
 
 ```bash
-pip install renderables
+python -m pip install renderables
 ```
 
 For local development:
 
 ```bash
-pip install -e .[dev]
+python -m pip install -e .[dev]
 ```
 
 ## Quick Start
@@ -46,28 +46,28 @@ while items.renderables:
 
 ## Examples
 
-- [examples/basic_renderables.py](/Users/bee/projects/renderables/examples/basic_renderables.py)
-- [examples/sequenced_demo.py](/Users/bee/projects/renderables/examples/sequenced_demo.py)
+- [examples/basic_renderables.py](examples/basic_renderables.py)
+- [examples/sequenced_demo.py](examples/sequenced_demo.py)
 
 ## Development
 
 ```bash
 # static checks
-flake8 src tests examples
-mypy src
+python -m flake8 src tests examples
+python -m mypy src
 
 # tests
-pytest
+python -m pytest
 
 # docs
-pydoc-markdown
-mkdocs build
+python -m pydoc_markdown.main
+python -m mkdocs build
 
 # packaging checks
 python -m build
-twine check dist/*
+python -m twine check dist/*
 ```
 
 ## License
 
-MIT. See [LICENSE](/Users/bee/projects/renderables/LICENSE).
+MIT. See [LICENSE](LICENSE).

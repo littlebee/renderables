@@ -151,7 +151,7 @@ def handle_pyg_event(event: Any) -> bool
 #### render
 
 ```python
-def render(t: float) -> None
+def render(t: float) -> bool
 ```
 
 <a id="renderables.renderables.Renderables.remove"></a>
@@ -206,6 +206,10 @@ Sequencing helper for renderables instantiated at timed offsets.
 <a id="renderables.sequenced_renderables.Union"></a>
 
 ## Union
+
+<a id="renderables.sequenced_renderables.cast"></a>
+
+## cast
 
 <a id="renderables.sequenced_renderables.Closable"></a>
 

@@ -3,13 +3,13 @@
 ## Install
 
 ```bash
-pip install renderables
+python -m pip install renderables
 ```
 
 For development:
 
 ```bash
-pip install -e .[dev]
+python -m pip install -e .[dev]
 ```
 
 ## Minimal Example
@@ -35,6 +35,6 @@ while items.renderables:
 ## Documentation Build
 
 ```bash
-pydoc-markdown
-mkdocs serve
+python -m pydoc_markdown.main
+python -m mkdocs serve
 ```

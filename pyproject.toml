@@ -28,10 +28,10 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://example.com/renderables"
-Documentation = "https://example.com/renderables/docs"
-Repository = "https://example.com/renderables/repo"
-Issues = "https://example.com/renderables/issues"
+Homepage = "https://github.com/littlebee/renderables"
+Documentation = "https://github.com/littlebee/renderables/tree/main/docs"
+Repository = "https://github.com/littlebee/renderables"
+Issues = "https://github.com/littlebee/renderables/issues"
 
 [project.optional-dependencies]
 test = [
@@ -44,7 +44,11 @@ docs = [
   "pydoc-markdown>=4.8"
 ]
 dev = [
-  "renderables[test,docs]",
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "mkdocs>=1.6",
+  "mkdocs-material>=9.5",
+  "pydoc-markdown>=4.8",
   "mypy>=1.10",
   "flake8>=7.0",
   "build>=1.2",
@@ -72,7 +76,6 @@ include = [
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
-pythonpath = ["src"]
 
 [tool.coverage.run]
 source = ["renderables"]

@@ -55,7 +55,7 @@ class Renderables:
                 return True
         return False
 
-    def render(self, t: float) -> None:
+    def render(self, t: float) -> bool:
         to_remove: list[Renderable] = []
         for renderable in self.renderables:
             if not renderable.render(t):
@@ -63,6 +63,9 @@ class Renderables:
 
         for renderable in to_remove:
             self.remove(renderable)
+
+        # Keep the container composable as a renderable in a parent container.
+        return bool(self.renderables)
 
     def remove(self, renderable: Renderable) -> None:
         self.renderables.remove(renderable)
@@ -74,7 +77,7 @@ class Renderables:
 
         if isinstance(renderable, Iterable) and not isinstance(renderable, Renderable):
             for item in renderable:
-                if item:
+                if item is not None:
                     self.renderables.append(item)
             return
 

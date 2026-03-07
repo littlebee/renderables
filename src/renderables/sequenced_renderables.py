@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable, Iterable
-from typing import Any, Optional, Union
+from typing import Any, Optional, Union, cast
 
 from .renderables import Closable, Renderable, Renderables
 
@@ -82,10 +82,12 @@ class SequencedRenderables:
     def append(self, sequence: SequenceItem | Iterable[SequenceItem]) -> None:
         """Append one or more sequence items."""
         if isinstance(sequence, tuple):
-            self.sequenced_starts.append(sequence)
-            return
+            # SequenceItem shape: (lead_in_seconds, time_to_live_seconds, factory)
+            if len(sequence) == 3 and callable(sequence[2]):
+                self.sequenced_starts.append(sequence)
+                return
 
-        self.sequenced_starts.extend(sequence)
+        self.sequenced_starts.extend(cast(Iterable[SequenceItem], sequence))
 
     def inject(self, renderable: Renderable | Iterable[Renderable | None] | None) -> None:
         """Add renderable(s) for immediate display, no TTL."""

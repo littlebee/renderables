@@ -4,8 +4,8 @@ Operational guidance for agents working in this repository.
 
 ## Scope
 
-- Repository root: `/Users/bee/projects/renderables`
-- Agents may read/write freely within this directory tree.
+- Repository root: the directory containing this file (the checked-out repository root).
+- Agents may read/write freely within the repository root directory tree.
 
 ## User-Specified Rules
 

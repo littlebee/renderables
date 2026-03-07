@@ -35,6 +35,20 @@ def test_append_single_and_list() -> None:
     assert items.renderables == [a, b]
 
 
+def test_append_keeps_falsy_renderable_objects() -> None:
+    class FalsyRenderable:
+        def __bool__(self) -> bool:  # pragma: no cover - behavior under test
+            return False
+
+        def render(self, _t: float) -> bool:
+            return True
+
+    items = Renderables()
+    falsy = FalsyRenderable()
+    items.append([falsy, None])
+    assert items.renderables == [falsy]
+
+
 def test_render_removes_falsey_renderables() -> None:
     items = Renderables()
     keep = DummyRenderable(keep=True)
@@ -44,6 +58,7 @@ def test_render_removes_falsey_renderables() -> None:
     items.render(0.0)
 
     assert items.renderables == [keep]
+    assert items.render(0.0) is True
 
 
 def test_handle_event_reverse_order_and_consumption() -> None:
@@ -95,3 +110,23 @@ def test_close_calls_reverse_order() -> None:
     items.close()
 
     assert close_order == ["b", "a"]
+
+
+def test_container_is_composable_and_removed_when_empty() -> None:
+    class Child:
+        def __init__(self) -> None:
+            self.remaining = 2
+
+        def render(self, _t: float) -> bool:
+            self.remaining -= 1
+            return self.remaining > 0
+
+    parent = Renderables()
+    child_container = Renderables()
+    child_container.append(Child())
+    parent.append(child_container)
+
+    assert parent.render(0.0) is True
+    assert parent.renderables == [child_container]
+    assert parent.render(0.1) is False
+    assert parent.renderables == []

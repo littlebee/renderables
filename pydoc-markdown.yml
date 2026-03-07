@@ -1,0 +1,14 @@
+loaders:
+  - type: python
+    search_path:
+      - src
+
+processors:
+  - type: filter
+    documented_only: false
+
+renderer:
+  type: markdown
+  filename: docs/api/reference.md
+  render_module_header: true
+  descriptive_class_title: false

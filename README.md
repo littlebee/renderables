@@ -48,6 +48,7 @@ while items.renderables:
 
 - [examples/basic_renderables.py](examples/basic_renderables.py)
 - [examples/sequenced_demo.py](examples/sequenced_demo.py)
+- [examples/pygame_bubbles.py](examples/pygame_bubbles.py)
 
 ## Development
 
@@ -66,6 +67,9 @@ python -m mkdocs build
 # packaging checks
 python -m build
 python -m twine check dist/*
+
+# installing locally for development
+python -m pip install --editable .
 ```
 
 ## License

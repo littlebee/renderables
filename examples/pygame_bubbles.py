@@ -37,6 +37,8 @@ class Bubble:
         self.radius = self.diameter // 2
         self.x = self.rng.uniform(self.radius, self.width - self.radius)
         self.y = self.height + self.rng.uniform(0, self.radius * 2)
+        self.start_y = self.y
+        self.end_y = -float(self.radius)
 
         self.color = (
             self.rng.randint(0, 70),
@@ -50,6 +52,11 @@ class Bubble:
         baseline_speed = max_speed - size_ratio * (max_speed - min_speed)
         self.vertical_speed = baseline_speed * self.rng.uniform(0.85, 1.15)
         self.horizontal_drift = self.rng.uniform(-20.0, 20.0)
+
+        self.sprite = pygame.Surface((self.diameter, self.diameter), pygame.SRCALPHA)
+        pygame.draw.circle(
+            self.sprite, (*self.color, 255), (self.radius, self.radius), self.radius
+        )
 
         self.last_t: float | None = None
 
@@ -67,7 +74,16 @@ class Bubble:
             self.x = float(self.width - self.radius)
             self.horizontal_drift *= -1
 
-        pygame.draw.circle(self.surface, self.color, (int(self.x), int(self.y)), self.radius)
+        travel = self.start_y - self.end_y
+        progress = 0.0 if travel <= 0 else (self.start_y - self.y) / travel
+        clamped_progress = min(1.0, max(0.0, progress))
+        alpha = int(255 * (1.0 - clamped_progress))
+
+        if alpha <= 0:
+            return False
+
+        self.sprite.set_alpha(alpha)
+        self.surface.blit(self.sprite, (int(self.x - self.radius), int(self.y - self.radius)))
         return self.y + self.radius > 0
 
 
